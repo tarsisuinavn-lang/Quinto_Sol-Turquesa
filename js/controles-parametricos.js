@@ -1,0 +1,2 @@
+import {crearSol} from '../figuras/sol.js';
+export function controlesSol(contenedor,cambiar){let radio=1.3,rayos=12;for(const [nombre,min,max,paso,valor] of [['Radio',.4,1.8,.05,radio],['Rayos',5,32,1,rayos]]){const l=document.createElement('label'),s=document.createElement('input');s.type='range';s.min=min;s.max=max;s.step=paso;s.value=valor;l.append(nombre+' ',s);s.oninput=()=>{if(nombre==='Radio')radio=Number(s.value);else rayos=Number(s.value);cambiar(crearSol(radio,rayos));};contenedor.append(l);}}
