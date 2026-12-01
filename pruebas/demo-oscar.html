@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quinto Sol | Integrante 2</title><style>
+*{box-sizing:border-box}body{background:#10191d;color:#d7eee9;font:16px system-ui;margin:0;padding:24px}main{max-width:800px;margin:auto}canvas{width:100%;height:auto;background:#18292e;border:1px solid #41776e;border-radius:12px;display:block;touch-action:none}label{display:flex;align-items:center;gap:12px;margin:12px 0}input{flex:1;accent-color:#54c9b3}button{padding:10px 18px;background:#54c9b3;border:0;border-radius:6px;color:#10201e}output{min-width:65px;text-align:right}
+</style></head><body><main><h1>Quinto Sol — Daga de obsidiana</h1><p>Equipo Turquesa · Integrante 2</p><canvas id="visor" width="800" height="500" aria-label="Daga tridimensional"></canvas><p>Arrastra la figura o usa W/S, A/D, Q/E. R restablece la rotación.</p><div id="controles"></div><button id="reset">Restablecer</button> <button id="modo">Mostrar caras</button><p id="datos"></p></main><script type="module">
+import daga from '../figuras/daga.js';
+import {rotarVertices} from '../js/rotacion.js';
+import {crearControlesRotacion} from '../js/controles-rotacion.js';
+const c=document.querySelector('#visor'),ctx=c.getContext('2d'),angulos={x:0.2,y:0.5,z:0};
+crearControlesRotacion(c,angulos);
+const controles={};let caras=false;
+for(const eje of ['x','y','z']){const l=document.createElement('label'),s=document.createElement('input'),o=document.createElement('output');l.append('Eje '+eje.toUpperCase(),s,o);s.type='range';s.min=-180;s.max=180;s.step=1;s.addEventListener('input',()=>angulos[eje]=Number(s.value)*Math.PI/180);document.querySelector('#controles').append(l);controles[eje]=[s,o];}
+document.querySelector('#reset').onclick=()=>{angulos.x=angulos.y=angulos.z=0;};
+document.querySelector('#modo').onclick=e=>{caras=!caras;e.target.textContent=caras?'Mostrar aristas':'Mostrar caras';};
+document.querySelector('#datos').textContent=daga.vertices.length+' vértices · '+daga.aristas.length+' aristas · '+daga.caras.length+' caras';
+function frame(){ctx.clearRect(0,0,c.width,c.height);const p=rotarVertices(daga.vertices,angulos).map(([x,y,z])=>{const s=650/(5+z);return [400+x*s,250-y*s,z];});ctx.strokeStyle='#31534f';ctx.beginPath();ctx.moveTo(400,0);ctx.lineTo(400,500);ctx.moveTo(0,250);ctx.lineTo(800,250);ctx.stroke();
+if(caras){const depth=f=>f.reduce((s,i)=>s+p[i][2],0)/f.length;for(const f of [...daga.caras].sort((a,b)=>depth(b)-depth(a))){ctx.beginPath();f.forEach((i,j)=>j?ctx.lineTo(p[i][0],p[i][1]):ctx.moveTo(p[i][0],p[i][1]));ctx.closePath();ctx.fillStyle=f[0]<14?'#34474b':'#796647';ctx.fill();ctx.strokeStyle='#6adbc5';ctx.stroke();}}
+else{ctx.beginPath();for(const [i,j] of daga.aristas){ctx.moveTo(p[i][0],p[i][1]);ctx.lineTo(p[j][0],p[j][1]);}ctx.strokeStyle='#6adbc5';ctx.lineWidth=2;ctx.stroke();}
+for(const eje of Object.keys(controles)){const [s,o]=controles[eje],d=Math.round(((angulos[eje]*180/Math.PI+180)%360+360)%360-180);s.value=d;o.textContent=d+'°';}requestAnimationFrame(frame);}frame();
+</script></body></html>
