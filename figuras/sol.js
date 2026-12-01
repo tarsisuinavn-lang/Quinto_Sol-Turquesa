@@ -1,0 +1,3 @@
+// Superficie polar extruida: r(theta) alterna radio exterior e interior.
+export function crearSol(radio=1.3,rayos=12){radio=Math.max(.4,Math.min(1.8,Number(radio)||1.3));rayos=Math.max(5,Math.min(32,Math.round(Number(rayos)||12)));const vertices=[],aristas=[],caras=[],n=rayos*2;for(const z of [-.12,.12])for(let i=0;i<n;i++){const t=i*Math.PI/rayos,r=radio*(i%2?.68:1);vertices.push([r*Math.cos(t),r*Math.sin(t),z]);}for(let i=0;i<n;i++){const j=(i+1)%n;aristas.push([i,j],[n+i,n+j],[i,n+i]);caras.push([i,j,n+j,n+i]);}caras.push(Array.from({length:n},(_,i)=>n-1-i),Array.from({length:n},(_,i)=>n+i));return {nombre:'Sol prehispánico',vertices,aristas,caras};}
+export default crearSol();
