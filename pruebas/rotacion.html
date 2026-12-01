@@ -1,0 +1,5 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de rotación</title><pre id="resultado"></pre><script type="module">
+import {rotarVertice} from '../js/rotacion.js';
+const casos=[[[1,2,3],{},[1,2,3]],[[0,1,0],{x:Math.PI/2},[0,0,1]],[[0,0,1],{y:Math.PI/2},[1,0,0]],[[1,0,0],{z:Math.PI/2},[0,1,0]]];
+document.querySelector('#resultado').textContent=casos.map(([v,a,r],i)=>'Caso '+(i+1)+': '+(rotarVertice(v,a).every((n,j)=>Math.abs(n-r[j])<1e-9)?'OK':'ERROR')).join('\n');
+</script></html>
