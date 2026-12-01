@@ -1,1 +1,1 @@
-/* Estilos iniciales del visor. */
+*{box-sizing:border-box}body{margin:0;background:#10191d;color:#d7eee9;font:16px system-ui;padding:24px}main{max-width:850px;margin:auto}header p{color:#69c9b8;text-transform:uppercase;letter-spacing:.15em}canvas{display:block;width:100%;height:auto;background:#18292e;border:1px solid #41776e;border-radius:12px;margin-top:16px;touch-action:none}select{background:#263b40;color:#e0f6ef;padding:8px;border:1px solid #41776e;border-radius:6px}label{display:flex;gap:12px;align-items:center}
