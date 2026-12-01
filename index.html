@@ -1,1 +1,7 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quinto Sol | Visor 3D</title><link rel="stylesheet" href="css/estilos.css"></head><body><main><header><p>Equipo Turquesa</p><h1>Quinto Sol — Visor 3D</h1></header><label>Figura <select id="figura"></select></label><canvas id="visor" width="800" height="500"></canvas><p id="datos"></p><p>Arrastra para girar · W/S: X · A/D: Y · Q/E: Z · R: reiniciar</p></main><script type="module" src="js/visor.js"></script></body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quinto Sol | Visor 3D</title><link rel="stylesheet" href="css/estilos.css"></head>
+<body><main><header><p>Equipo Turquesa</p><h1>Quinto Sol — Visor 3D</h1></header>
+<label>Figura <select id="figura"></select></label>
+<div class="layout"><section><canvas id="visor" width="800" height="500" aria-label="Visor tridimensional"></canvas><p id="datos"></p><p>Arrastra para girar · W/S: X · A/D: Y · Q/E: Z · R: reiniciar rotación</p></section>
+<aside><fieldset><legend>Rotación</legend><div id="rotacion"></div></fieldset><fieldset><legend>Traslación y escala</legend><div id="transformaciones"></div></fieldset><fieldset id="panel-sol" hidden><legend>Sol paramétrico</legend><div id="parametros"></div></fieldset><button id="reset" type="button">Restablecer todo</button></aside></div>
+</main><script type="module" src="js/visor.js"></script></body></html>
