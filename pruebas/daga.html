@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de daga</title><canvas id="c" width="500" height="500" style="background:#172326"></canvas><script type="module">
+import daga from '../figuras/daga.js';
+const c=document.querySelector('#c'),ctx=c.getContext('2d');
+let a=0;
+function dibujar(){a+=0.012;ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#67e8cf';ctx.lineWidth=2;
+const p=daga.vertices.map(([x,y,z])=>{const X=x*Math.cos(a)+z*Math.sin(a), Z=-x*Math.sin(a)+z*Math.cos(a), s=500/(5+Z);return [250+X*s,250-y*s];});
+ctx.beginPath();for(const [i,j] of daga.aristas){ctx.moveTo(...p[i]);ctx.lineTo(...p[j]);}ctx.stroke();requestAnimationFrame(dibujar);}
+dibujar();
+</script></html>
